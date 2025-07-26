@@ -1,0 +1,28 @@
+{
+  "name": "blog_drafts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "bin": {
+    "blog_drafts": "bin/mathjaxify.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/g-ledain/blog_drafts.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/g-ledain/blog_drafts/issues"
+  },
+  "homepage": "https://github.com/g-ledain/blog_drafts#readme",
+  "dependencies": {
+    "mathjax-full": "^3.2.2",
+    "yargs": "^18.0.0"
+  }
+}
