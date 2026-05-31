@@ -23,7 +23,7 @@ domain: g-ledain.github.io
 email: 
 description: >- # this means to ignore newlines until "baseurl:"
   A place for me to talk into the void about maths
-baseurl: "/mathsinthevoid/" # the subpath of your site, e.g. /blog
+baseurl: "/mathsinthevoid" # the subpath of your site, e.g. /blog
 url: "https://g-ledain.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: 
 github_username:  g-ledain
@@ -36,7 +36,7 @@ exclude:
 plugins:
   - jekyll-feed
 minima:
-  skin: classic
+  skin: solarized-light
 pdf2svg: "pdf2svg"
 # Exclude from processing.
 # The following items will not be processed, by default.

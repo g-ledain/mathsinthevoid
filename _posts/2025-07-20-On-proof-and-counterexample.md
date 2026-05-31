@@ -94,7 +94,7 @@ However, I think it is interesting that we can often conceptualise this search a
 
 ---
 
-[^peculiar]: Truth be told, I find this to be a slightly peculiar category: the (non-topological) category of <span>$G$</span>-sets is very familiar, and the category of topological spaces equipped with continuous <span>$G$</span> action (for <span>$G$</span> a topological group) seems natural (especially seeing as it is an "internalisation" of the usual category of <span>$G$</span>-sets into the category of topoligical spaces). But why would one decide to equip <span>$G$</span> with a topology and then restrict attention just to the discrete sets for <span>$G$</span> to act on? I suppose the fact that <span>$BG$</span> is a topos is quite nice, but it doesn't quite feel enough on it's own. I wonder how t(if at all) this category is related to the classifying space of <span>$G$</span>.
+[^peculiar]: Truth be told, I find this to be a slightly peculiar category: the (non-topological) category of <span>$G$</span>-sets is very familiar, and the category of topological spaces equipped with continuous <span>$G$</span> action (for <span>$G$</span> a topological group) seems natural (especially seeing as it is an "internalisation" of the usual category of <span>$G$</span>-sets into the category of topological spaces). But why would one decide to equip <span>$G$</span> with a topology and then restrict attention just to the discrete sets for <span>$G$</span> to act on? I suppose the fact that <span>$BG$</span> is a topos is quite nice, but it doesn't quite feel enough on it's own. I wonder how t(if at all) this category is related to the classifying space of <span>$G$</span>.
 
 [^right]: Mac Lane and Moerdijk use a right action, but who has time for that?
 
