@@ -65,33 +65,32 @@ What we're really trying to do here is to find relatively general conditions und
 Instead of considering different kinds of group, we will first consider different kinds of limit. 
 Recall that any limit can be considered as an equaliser of a product. 
 I claim that <span>$F$</span> preserves equalisers: for any maps <span>$f,g: X\to Y$</span> of continuous <span>$G$</span>-sets, the equaliser in <span>$\textrm{Set}$</span> is a subset of <span>$X$</span>, so it's stabiliser is open because <span>$G$</span> acts continuously on <span>$X$</span>. 
-Therefore, any counterexample must specifically be for infinite products.
+Therefore, if a counterexample exists then we can find a counterexample for infinite products by deleting the "equaliser part of the limit" so we may restrict our attention just to infinite products.  
 Writing the counterexample as <span>$x = (x_i)_{i \in I} \in \Pi X_i $</span>, we see that
 <div>$$I_x = \bigcap_{i\in I} I_{x_i}$$</div>
 
 Next, I claim that when <span>$G$</span> is a Lie group then <span>$F$</span> preserves infinite products. 
 Note that by a topological version of the orbit stabiliser theorem, any continuous <span>$G$</span> set is isomorphic to a disjoint union of <span>$G$</span>-sets of the form <span>$G/U$</span> where <span>$U$</span> is an open subset of <span>$G$</span> (the openness is needed so that <span>$G$</span> acts on the coset space continuously).
-One can show that subsets of Lie groups are (topologically) closed[^google], and so an open subgroup <span>$U$</span> must be a (disjoint) union of connected components of <span>$G$</span>. Hence, any intersection of open subgroups must also be a (possibly empty) disjoint union of connected components. Therefore, it will always be open, so will not give a counterexample.
+One can show that subgroups of Lie groups are (topologically) closed[^google], and so an open subgroup <span>$U$</span> must be a (disjoint) union of connected components of <span>$G$</span>. Hence, any intersection of open subgroups must also be a (possibly empty) disjoint union of connected components. Therefore, it will always be open, so will not give a counterexample.
 
 Note that we have now ruled out all of the most familiar/obvious examples of topological groups: discrete groups and Lie groups.
 Therefore, we know that we must look for more exotic examples if we are to have any hope of proving the statement.
 
 ## A counterexample
-Before we go further, note that earlier we showed that for a counterexample to exist it is necessary for <span>$G$</span> to have an infinite collection <span>$\{U_i\}_{i\in I}$</span> of open subgroups whose intersection is note open.
+Before we go further, note that earlier we showed that for a counterexample to exist it is necessary for <span>$G$</span> to have an infinite collection <span>$\{U_i\}_{i\in I}$</span> of open subgroups whose intersection is not open.
 Note however that this is in fact sufficient, by setting <span>$X := \Pi_{i\in I} G/U_i$</span> and taking <span>$x:=(e)_{i \in I}$</span> so that <span>$I_x$</span> is not open.
 
 A good general source of more unusual topologies comes from infinite products (recall for example that the Cantor set can be understood as the product of countably-many copies of \{0, 1\}). 
 In this vein, let <span>$G = \Pi_{i \in I} \mathbb{Z}$</span> and then take 
-<span>$U_i = \Pi_{j \in \mathbb{N}} a_{ij}\mathbb{Z}$</span>
-In fact, for any topological group <span>$G$</span> and non-trivial open subgroup <span>$F$</span> we can perform a similar construction to produce a counterexample.
+<span>$U_i = \Pi_{j \in \mathbb{Z}} i\mathbb{Z}$</span> so that <span>$\cap_{i \in I} U_i = \{(0,0,0,\ldots)\}$</span> which is not open in the infinite product topology. In fact, for any infinite discrete group <span>$G$</span> we can perform a similar construction to produce a counterexample.
 
 Another good source of (counter)-examples are non-discrete topologies  <span>$\mathbb{Z}$</span>. 
 Consider for example the toplogy with basis given by arithmetic sequences (with non-zero common difference)[^Furstenberg]. 
-Then the sets <span>$n\mathbb{Z}$</span> for <span>$n\in\mathbb{N}$</span> are open subgroups, but their intersection is <span>$\{0\}$</span>, which is not open. Note that this example also ha the slight technical advantage that it does not require us to compute products in the category of topological groups.
+Then the sets <span>$n\mathbb{Z}$</span> for <span>$n\in\mathbb{N}$</span> are open subgroups, but their intersection is <span>$\{0\}$</span>, which is not open. Note that this example also has the slight technical advantage that it does not require us to compute products in the category of topological groups.
 
 ## Summary
 The kind of reasoning I have used here is not in any way novel or unusual; when constructing a counterexample, it is very natural to ask "what must this counterexample look like?". 
-However, I think it is interesting that conceptually we can often conceptualise this search as an attempt to prove that the counterexample *doesn't exist*, and in the process of doing so narrow our search space considerably. 
+However, I think it is interesting that we can often conceptualise this search as an attempt to prove that the counterexample *doesn't exist*, and in the process of doing so narrow our search space considerably. 
 
 ---
 

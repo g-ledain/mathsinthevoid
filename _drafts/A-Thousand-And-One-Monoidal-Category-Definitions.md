@@ -26,7 +26,7 @@ From now on, let <span>$\mathcal{C},\mathcal{D}$</span> be monoidal categories.
 A lax monoidal functor from <span>$\mathcal{C}$</span> to <span>$\mathcal{D}$</span> is a functor 
 <div>$$F:\mathcal{C}\to \mathcal{D} $$</div>
 together with natural transformations
-<div>$$\phi_{x,y}: F(x)\otimes_mathcal{D} F(y) \to F(x\otimes_\mathcal{C} y)$$</div>
+<div>$$\phi_{x,y}: F(x)\otimes\mathcal{D} F(y) \to F(x\otimes_\mathcal{C} y)$$</div>
 <div>$$i: 1_\mathcal{D} \to F(1_\mathcal{C}) $$</div>
 such that the following diagrams commute:
 We say that the functor <span>$F$</span> is "strong lax" or just "strong" if <span>$\phi_{x,y}, i$</span> are isomorphisms.
