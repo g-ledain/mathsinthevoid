@@ -8,10 +8,16 @@ categories:
 # Flavours of monoidal category, functor, natural transformation
 
 *Definition: Monoidal category*\
-A monoidal category is a category <span>$\mathcal{C}$</span> with the following extra structure:
-STRUCTURE
-subject to the following axioms:
-AXIOMS
+A monoidal category is a category <span>$\mathcal{C}$</span> with an object <span>$I \in \mathcal{C}$</span>, a functor <span>$\otimes \mathcal{C} \otimes \mathcal{C} \to \mathcal{C}$</span> and natural isomorphisms
+<div>$$(A\otimes B)\otimes C \to A \otimes (B\otimes C) $$</div>
+<div>$$\lambda: I\otimes A \to A $$</div>
+<div>$$\rho: A \otimes I \to A $$</div>
+
+such that the following diagrams commute:
+{% tikz test %}
+A \arrow[rd] \arrow[r, "\phi"] & B \\
+& C
+{% endtikz %}
 
 Since we are considering categories equipped with some extra structure, we should ask for our morphisms (i.e. categories) between these structures to preserve this extra structure. Unlike in the case of sets with (algebraic) structure, there is more than one sensible way to do this. Essentially, this is because in the case of sets-with-structure the compatibility relations are expressed by equalities, which are symmetric, but for categories-with-structure[^2-theory] the compatibilities are given by certain morphisms, which are not. One then two choices about which way to make the morphisms "point"[^higher]. All of the classes of functor between monoidal categories that we are about to discuss are closed under both horizontal and vertical composition.
 
@@ -23,7 +29,6 @@ together with natural transformations
 <div>$$\phi_{x,y}: F(x)\otimes_mathcal{D} F(y) \to F(x\otimes_\mathcal{C} y)$$</div>
 <div>$$i: 1_\mathcal{D} \to F(1_\mathcal{C}) $$</div>
 such that the following diagrams commute:
-DIAGRAMS
 We say that the functor <span>$F$</span> is "strong lax" or just "strong" if <span>$\phi_{x,y}, i$</span> are isomorphisms.
 
 The definition of lax monoidal functor has always seemed the "wrong way round" to me - it has this weird contravariance in the directions of <span>$\phi, i$</span> relative to <span>$F$</span>. The name is perhaps better justified by the relationship between lax functors and algebras (and dually, between colax functors and coalgebras), which we will see later.

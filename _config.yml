@@ -36,7 +36,8 @@ exclude:
 plugins:
   - jekyll-feed
 minima:
-  skin: auto
+  skin: classic
+pdf2svg: "pdf2svg"
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to
