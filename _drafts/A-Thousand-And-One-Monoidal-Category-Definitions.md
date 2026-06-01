@@ -2,7 +2,7 @@
 layout: post
 title:  "A Thousand And One Monoidal Category Definitions"
 date:   2024-08-24 00:00:00 +0100
-tags: maths category-theory a b c d e f g h i j k l m n o p q r s t u v
+tags: maths category-theory
 ---
 
 # Flavours of monoidal category, functor, natural transformation
