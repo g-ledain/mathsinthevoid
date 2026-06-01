@@ -2,7 +2,7 @@
 layout: post
 title:  "Maschke's theorem at increasing levels of abstraction"
 date:   2024-12-04 00:00:00 +0000
-categories: 
+tags: maths representation-theory group-theory
 ---
 
 I've recently been ruminating on Maschke's theorem, and have been pleasantly surprised by how much of the proof comes down to a few simple ideas, namely using a natural projection onto invariant subspaces and the monoidal closed structure of the category of representations.

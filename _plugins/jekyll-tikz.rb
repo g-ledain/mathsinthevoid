@@ -8,7 +8,7 @@ module Jekyll
         @header = <<-'END'
 \documentclass{standalone}
 \usepackage{tikz-cd}
-% Add any other packages you want to include
+\usepackage{quiver}
 \begin{document}
 \begin{tikzcd}
         END

@@ -2,72 +2,241 @@
 layout: post
 title:  "A Thousand And One Monoidal Category Definitions"
 date:   2024-08-24 00:00:00 +0100
-categories: 
+tags: maths category-theory
 ---
 
 # Flavours of monoidal category, functor, natural transformation
 
-*Definition: Monoidal category*\
+*Definition: Monoidal category*  
 A monoidal category is a category $\mathcal{C}$ with an object $I \in \mathcal{C}$, a functor $\otimes \mathcal{C} \otimes \mathcal{C} \to \mathcal{C}$ and natural isomorphisms
-$$(A\otimes B)\otimes C \to A \otimes (B\otimes C) $$
-$$\lambda: I\otimes A \to A $$
-$$\rho: A \otimes I \to A $$
+$$\alpha_{x,y,z}: (x\otimes y)\otimes z \to x \otimes (y\otimes z) $$
+$$\lambda_x: I\otimes x \to x $$
+$$\rho_x: x \otimes I \to x $$
 
 such that the following diagrams commute:
-{% tikz test %}
-A \arrow[rd] \arrow[r, "\phi"] & B \\
-& C
+{% tikz monoidal-cat-def-assoc %}
+% https://q.uiver.app/#q=WzAsNSxbMCwxLCIoKEEgXFxvdGltZXMgQilcXG90aW1lcyBDKSBcXG90aW1lcyBEIl0sWzAsMywiKEFcXG90aW1lcyhCXFxvdGltZXMgQykpXFxvdGltZXMgRCJdLFsyLDMsIkFcXG90aW1lcyAoKEJcXG90aW1lcyBDKSBcXG90aW1lcyBEKSJdLFsyLDEsIkEgXFxvdGltZXMgKEIgXFxvdGltZXMgKENcXG90aW1lcyBEKSkiXSxbMSwwLCIoQVxcb3RpbWVzIEIpIFxcb3RpbWVzIChDXFxvdGltZXMgRCkiXSxbMCw0LCJcXGFscGhhX3tBXFxvdGltZXMgQiwgQyxEfSJdLFswLDEsIlxcYWxwaGFfe0EsQixDfVxcb3RpbWVzIDFfRCIsMl0sWzEsMiwiXFxhbHBoYV97QSxCXFxvdGltZXMgQywgRH0iLDJdLFsyLDMsIjFfQSBcXG90aW1lcyBcXGFscGhhX3tCLEMsRH0iLDJdLFs0LDMsIlxcYWxwaGFfe0EsIEIsIENcXG90aW1lcyBEfSJdXQ==
+	& {(x\otimes y) \otimes (z\otimes w)} & \\
+	{((x \otimes y)\otimes z) \otimes w} && {x \otimes (y \otimes (z\otimes w))} \\
+	\\
+	{(z\otimes(y\otimes z))\otimes w} && {x\otimes ((y\otimes z) \otimes w)}
+	\arrow["{\alpha_{x, y, z\otimes w}}", from=1-2, to=2-3]
+	\arrow["{\alpha_{x\otimes y, z,w}}", from=2-1, to=1-2]
+	\arrow["{\alpha_{x,y,z}\otimes 1_w}"', from=2-1, to=4-1]
+	\arrow["{\alpha_{x,y\otimes z, w}}"', from=4-1, to=4-3]
+	\arrow["{1_x \otimes \alpha_{y,z,w}}"', from=4-3, to=2-3]
+{% endtikz %}
+
+{% tikz monoidal-cat-def-identity %}
+% https://q.uiver.app/#q=WzAsMyxbMCwwLCIoQVxcb3RpbWVzIEkpXFxvdGltZXMgQiJdLFsyLDAsIkFcXG90aW1lcyhJXFxvdGltZXMgQikiXSxbMSwxLCJBXFxvdGltZXMgQiJdLFswLDEsIlxcYWxwaGFfe0EsSSxCfSJdLFswLDIsIlxccmhvX0FcXG90aW1lcyAxX0IiLDJdLFsxLDIsIjFfQVxcb3RpbWVzIFxcbGFtYmRhX0IiXV0=
+{(x\otimes I)\otimes y} && {x\otimes(I\otimes y)} \\
+	& {A\otimes B}
+	\arrow["{\alpha_{x,I,y}}", from=1-1, to=1-3]
+	\arrow["{\rho_x\otimes 1_y}"', from=1-1, to=2-2]
+	\arrow["{1_x\otimes \lambda_y}", from=1-3, to=2-2]
 {% endtikz %}
 
 Since we are considering categories equipped with some extra structure, we should ask for our morphisms (i.e. categories) between these structures to preserve this extra structure. Unlike in the case of sets with (algebraic) structure, there is more than one sensible way to do this. Essentially, this is because in the case of sets-with-structure the compatibility relations are expressed by equalities, which are symmetric, but for categories-with-structure[^2-theory] the compatibilities are given by certain morphisms, which are not. One then two choices about which way to make the morphisms "point"[^higher]. All of the classes of functor between monoidal categories that we are about to discuss are closed under both horizontal and vertical composition.
 
-From now on, let $\mathcal{C},\mathcal{D}$ be monoidal categories.
-*Definition: (Strong) Lax monoidal functor*\
+From now on, let $\mathcal{C},\mathcal{D}$ be monoidal categories.  
+
+*Definition: (Strong) Lax monoidal functor*\\
 A lax monoidal functor from $\mathcal{C}$ to $\mathcal{D}$ is a functor 
 $$F:\mathcal{C}\to \mathcal{D} $$
 together with natural transformations
-$$\phi_{x,y}: F(x)\otimes\mathcal{D} F(y) \to F(x\otimes_\mathcal{C} y)$$
+$$\phi_{x,y}: F(x)\otimes_{\mathcal{D}} F(y) \to F(x\otimes_\mathcal{C} y)$$
 $$i: 1_\mathcal{D} \to F(1_\mathcal{C}) $$
 such that the following diagrams commute:
-We say that the functor $F$ is "strong lax" or just "strong" if $\phi_{x,y}, i$ are isomorphisms.
+
+{% tikz lax-functor-def-assoc %}
+% https://q.uiver.app/#q=WzAsNixbMCwwLCIoRih4KVxcb3RpbWVzIEYoeSkpXFxvdGltZXMgRih6KSJdLFswLDEsIkYoQVxcb3RpbWVzIEIpXFxvdGltZXMgRihDKSJdLFswLDIsIkYoKHhcXG90aW1lcyB5KVxcb3RpbWVzIHopIl0sWzIsMCwiRih4KVxcb3RpbWVzIChGKHkpXFxvdGltZXMgRih6KSkiXSxbMiwxLCJGKHgpXFxvdGltZXMgRih5XFxvdGltZXMgeikiXSxbMiwyLCJGKHhcXG90aW1lcyAoeVxcb3RpbWVzIHopKSJdLFswLDEsIlxccGhpX3t4LHl9XFxvdGltZXMgMV96IiwyXSxbMSwyLCJcXHBoaV97eFxcb3RpbWVzIHksen0iLDJdLFszLDQsIjFfeFxcb3RpbWVzIFxccGhpX3t5LHp9Il0sWzQsNSwiXFxwaGlfe3gseX1cXG90aW1lcyB6Il0sWzAsMywiXFxhbHBoYV97Rih4KSxGKHkpLEYoeil9Il0sWzIsNSwiRihcXGFscGhhX3t4LHksen0pIiwyXV0=
+{(F(x)\otimes F(y))\otimes F(z)} && {F(x)\otimes (F(y)\otimes F(z))} \\
+	{F(x\otimes y)\otimes F(z)} && {F(x)\otimes F(y\otimes z)} \\
+	{F((x\otimes y)\otimes z)} && {F(x\otimes (y\otimes z))}
+	\arrow["{\alpha_{F(x),F(y),F(z)}}", from=1-1, to=1-3]
+	\arrow["{\phi_{x,y}\otimes 1_z}"', from=1-1, to=2-1]
+	\arrow["{1_x\otimes \phi_{y,z}}", from=1-3, to=2-3]
+	\arrow["{\phi_{x\otimes y,z}}"', from=2-1, to=3-1]
+	\arrow["{\phi_x,y\otimes z}", from=2-3, to=3-3]
+	\arrow["{F(\alpha_{x,y,z})}"', from=3-1, to=3-3]
+{% endtikz %} 
+
+{% tikz lax-functor-def-left-unit %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJJXFxvdGltZXMgRih4KSJdLFsyLDAsIkYoSSlcXG90aW1lcyBGKHgpIl0sWzAsMiwiRih4KSJdLFsyLDIsIkYoSVxcb3RpbWVzIHgpIl0sWzMsMiwiRihcXGxhbWJkYV94KSJdLFswLDIsIlxcbGFtYmRhX3giLDJdLFswLDEsImlcXG90aW1lcyAxX3giXSxbMSwzLCJcXHBoaV97SSx4fSJdXQ==
+{I\otimes F(x)} && {F(I)\otimes F(x)} \\
+	\\
+	{F(x)} && {F(I\otimes x)}
+	\arrow["{i\otimes 1_x}", from=1-1, to=1-3]
+	\arrow["{\lambda_x}"', from=1-1, to=3-1]
+	\arrow["{\phi_{I,x}}", from=1-3, to=3-3]
+	\arrow["{F(\lambda_x)}", from=3-3, to=3-1]
+{% endtikz %}
+
+{% tikz lax-functor-def-right-unit %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJGKHgpXFxvdGltZXMgSSJdLFsyLDAsIkYoeClcXG90aW1lcyBGKEkpIl0sWzAsMiwiRih4KSJdLFsyLDIsIkYoeFxcb3RpbWVzIEkpIl0sWzMsMiwiRihcXHJob194KSJdLFswLDIsIlxccmhvX3giLDJdLFswLDEsIjFfeFxcb3RpbWVzIGkiXSxbMSwzLCJcXHBoaV97eCxJfSJdXQ==
+	{F(x)\otimes I} && {F(x)\otimes F(I)} \\
+	\\
+	{F(x)} && {F(x\otimes I)}
+	\arrow["{1_x\otimes i}", from=1-1, to=1-3]
+	\arrow["{\rho_x}"', from=1-1, to=3-1]
+	\arrow["{\phi_{x,I}}", from=1-3, to=3-3]
+	\arrow["{F(\rho_x)}", from=3-3, to=3-1]
+{% endtikz %}
+
+We say that the functor $F$ is "strong lax" or just "strong" if $\phi, i$ are isomorphisms. Note that 
 
 The definition of lax monoidal functor has always seemed the "wrong way round" to me - it has this weird contravariance in the directions of $\phi, i$ relative to $F$. The name is perhaps better justified by the relationship between lax functors and algebras (and dually, between colax functors and coalgebras), which we will see later.
 
-*Definition: (Strong) Colax monoidal functor*\
+*Definition: (Strong) Colax monoidal functor*  
 A colax (or oplax) monoidal functor from $\mathcal{C}$ to $\mathcal{D}$ is a functor 
 $$F:\mathcal{C}\to \mathcal{D} $$
 together with natural transformations
 $$\phi_{x,y}: F(x\otimes_\mathcal{C} y) \to F(x)\otimes_\mathcal{D} F(y)$$
-$$i: F(1_\mathcal{C}) \to 1_\mathcal{D} $$
+$$j: F(1_\mathcal{C}) \to 1_\mathcal{D} $$
 such that the following diagrams commute:
-DIAGRAMS
-We say that the functor $F$ is "strong colax" or just "costrong" if $\phi_{x,y}, i$ are isomorphisms.
 
-Note that $(F,\phi,i)$ is strong exactly when $(F, \phi^{-1},i^{-1})$ is costrong.
+{% tikz colax-functor-def-assoc %}
+% https://q.uiver.app/#q=WzAsNixbMCwwLCIoRih4KVxcb3RpbWVzIEYoeSkpXFxvdGltZXMgRih6KSJdLFswLDEsIkYoQVxcb3RpbWVzIEIpXFxvdGltZXMgRihDKSJdLFswLDIsIkYoKHhcXG90aW1lcyB5KVxcb3RpbWVzIHopIl0sWzIsMCwiRih4KVxcb3RpbWVzIChGKHkpXFxvdGltZXMgRih6KSkiXSxbMiwxLCJGKHgpXFxvdGltZXMgRih5XFxvdGltZXMgeikiXSxbMiwyLCJGKHhcXG90aW1lcyAoeVxcb3RpbWVzIHopKSJdLFsxLDAsIlxccHNpX3t4LHl9XFxvdGltZXMgMV96Il0sWzIsMSwiXFxwc2lfe3hcXG90aW1lcyB5LHp9Il0sWzQsMywiMV94XFxvdGltZXMgXFxwc2lfe3ksen0iLDJdLFs1LDQsIlxccHNpX3t4LHl9XFxvdGltZXMgeiIsMl0sWzAsMywiXFxhbHBoYV97Rih4KSxGKHkpLEYoeil9Il0sWzIsNSwiRihcXGFscGhhX3t4LHksen0pIiwyXV0=
+	{(F(x)\otimes F(y))\otimes F(z)} && {F(x)\otimes (F(y)\otimes F(z))} \\
+	{F(A\otimes B)\otimes F(C)} && {F(x)\otimes F(y\otimes z)} \\
+	{F((x\otimes y)\otimes z)} && {F(x\otimes (y\otimes z))}
+	\arrow["{\alpha_{F(x),F(y),F(z)}}", from=1-1, to=1-3]
+	\arrow["{\psi_{x,y}\otimes 1_z}", from=2-1, to=1-1]
+	\arrow["{1_x\otimes \psi_{y,z}}"', from=2-3, to=1-3]
+	\arrow["{\psi_{x\otimes y,z}}", from=3-1, to=2-1]
+	\arrow["{F(\alpha_{x,y,z})}"', from=3-1, to=3-3]
+	\arrow["{\psi_{x,y}\otimes z}"', from=3-3, to=2-3]
+{% endtikz %}
 
-*Definition: (Co)Lax monoidal natural transformation*
-TODO: DEFINITION HERE
+
+{% tikz colax-functor-def-left-unit %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJJXFxvdGltZXMgRih4KSJdLFsyLDAsIkYoSSlcXG90aW1lcyBGKHgpIl0sWzAsMiwiRih4KSJdLFsyLDIsIkYoSVxcb3RpbWVzIHgpIl0sWzMsMiwiRihcXGxhbWJkYV94KSJdLFswLDIsIlxcbGFtYmRhX3giLDJdLFsxLDAsImpcXG90aW1lcyAxX3giLDJdLFszLDEsIlxccHNpX3tJLHh9IiwyXV0=
+	{I\otimes F(x)} && {F(I)\otimes F(x)} \\
+	\\
+	{F(x)} && {F(I\otimes x)}
+	\arrow["{\lambda_x}"', from=1-1, to=3-1]
+	\arrow["{j\otimes 1_x}"', from=1-3, to=1-1]
+	\arrow["{\psi_{I,x}}"', from=3-3, to=1-3]
+	\arrow["{F(\lambda_x)}", from=3-3, to=3-1]
+{% endtikz %}
+
+{% tikz colax-functor-def-right-unit %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJGKHgpXFxvdGltZXMgSSJdLFsyLDAsIkYoeClcXG90aW1lcyBGKEkpIl0sWzAsMiwiRih4KSJdLFsyLDIsIkYoeFxcb3RpbWVzIEkpIl0sWzMsMiwiRihcXHJob194KSJdLFswLDIsIlxccmhvX3giLDJdLFsxLDAsIjFfeFxcb3RpbWVzIGoiLDJdLFszLDEsIlxccHNpX3t4LEl9IiwyXV0=
+	{F(x)\otimes I} && {F(x)\otimes F(I)} \\
+	\\
+	{F(x)} && {F(x\otimes I)}
+	\arrow["{\rho_x}"', from=1-1, to=3-1]
+	\arrow["{1_x\otimes j}"', from=1-3, to=1-1]
+	\arrow["{\psi_{x,I}}"', from=3-3, to=1-3]
+	\arrow["{F(\rho_x)}", from=3-3, to=3-1]
+{% endtikz %}
+
+We say that the functor $F$ is "strong colax" or just "costrong" if $\psi, j$ are isomorphisms. Note that a colax functor $\mathcal{C}\to\mathcal{D}$ is exactly a lax functor $\mathcal{C}^{op}\to\mathcal{D}^{op}$[^opposite]. Note also that $(F,\phi,i)$ is strong exactly when $(F, \phi^{-1},i^{-1})$ is costrong.
+
+*Definition: (Co)Lax monoidal natural transformation*  
+Let $(F, \phi, i), (G, \psi, j): \mathcal{C}\to \mathcal{D}$ be lax monoidal functors.   
+A lax monoidal natural transformation is a natural transformation
+$$\theta: F \Rightarrow G $$
+such that the following diagrams commute
+
+{% tikz lax-monoidal-natural-trans-def-1 %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJGKHgpXFxvdGltZXMgRih4KSJdLFsyLDAsIkYoeFxcb3RpbWVzIHkpIl0sWzAsMiwiRyh4KVxcb3RpbWVzIEcoeSkiXSxbMiwyLCJHKHggXFxvdGltZXMgeSkiXSxbMCwxLCJcXHBoaV97eCx5fSJdLFsyLDMsIlxccHNpX3t4LHl9IiwyXSxbMCwyLCJcXHRoZXRhX3hcXG90aW1lcyBcXHRoZXRhX3kiLDJdLFsxLDMsIlxcdGhldGFfe3gseX0iXV0=
+	{F(x)\otimes F(x)} && {F(x\otimes y)} \\
+	\\
+	{G(x)\otimes G(y)} && {G(x \otimes y)}
+	\arrow["{\phi_{x,y}}", from=1-1, to=1-3]
+	\arrow["{\theta_x\otimes \theta_y}"', from=1-1, to=3-1]
+	\arrow["{\theta_{x,y}}", from=1-3, to=3-3]
+	\arrow["{\psi_{x,y}}"', from=3-1, to=3-3]
+{% endtikz %}
+
+{% tikz lax-monoidal-natural-trans-def-2%}
+% https://q.uiver.app/#q=WzAsMyxbMCwxLCJJIl0sWzIsMCwiRihJKSJdLFsyLDIsIkcoSSkiXSxbMCwxLCJpIl0sWzAsMiwiaiIsMl0sWzEsMiwiXFx0aGV0YV9JIl1d
+	&& {F(I)} \\
+	I \\
+	&& {G(I)}
+	\arrow["{\theta_I}", from=1-3, to=3-3]
+	\arrow["i", from=2-1, to=1-3]
+	\arrow["j"', from=2-1, to=3-3]
+{% endtikz %}
+
+For $(F, \phi, i), (G, \psi, j): \mathcal{C}\to \mathcal{D}$  colax monoidal functors, a colax monoidal natural transformation is a natural transformation
+$$\theta: F \Rightarrow G $$
+such that the following diagrams commute
+
+{% tikz colax-monoidal-natural-trans-def-1 %}
+% https://q.uiver.app/#q=WzAsNCxbMCwwLCJGKHgpXFxvdGltZXMgRih4KSJdLFsyLDAsIkYoeFxcb3RpbWVzIHkpIl0sWzAsMiwiRyh4KVxcb3RpbWVzIEcoeSkiXSxbMiwyLCJHKHggXFxvdGltZXMgeSkiXSxbMSwwLCJcXHBoaV97eCx5fSIsMl0sWzMsMiwiXFxwc2lfe3gseX0iXSxbMCwyLCJcXHRoZXRhX3hcXG90aW1lcyBcXHRoZXRhX3kiLDJdLFsxLDMsIlxcdGhldGFfe3gseX0iXV0=
+	{F(x)\otimes F(x)} && {F(x\otimes y)} \\
+	\\
+	{G(x)\otimes G(y)} && {G(x \otimes y)}
+	\arrow["{\theta_x\otimes \theta_y}"', from=1-1, to=3-1]
+	\arrow["{\phi_{x,y}}"', from=1-3, to=1-1]
+	\arrow["{\theta_{x,y}}", from=1-3, to=3-3]
+	\arrow["{\psi_{x,y}}", from=3-3, to=3-1]
+{% endtikz %}
+
+{% tikz colax-monoidal-natural-trans-def-2%}
+% https://q.uiver.app/#q=WzAsMyxbMCwxLCJJIl0sWzIsMCwiRihJKSJdLFsyLDIsIkcoSSkiXSxbMSwwLCJpIiwyXSxbMiwwLCJqIl0sWzEsMiwiXFx0aGV0YV9JIl1d
+	&& {F(I)} \\
+	I \\
+	&& {G(I)}
+	\arrow["i"', from=1-3, to=2-1]
+	\arrow["{\theta_I}", from=1-3, to=3-3]
+	\arrow["j", from=3-3, to=2-1]
+{% endtikz %}
 
 The definition of monoidal category we have been considering so far imposes no relationship between $x\otimes y$ and $y\otimes x$. Unlike in the case of "monoidal sets" (i.e. monoids), commutativity of monoidal categories comes in two different strengths[^higher-monoidal]: "braided" and "symmetric".
 
+## Braidings and symmetry
+
 *Definition: Braided monoidal category, Symmetric monoidal category*\
+A **braided monoidal category** is a monoidal category $(\mathcal{C}, \otimes, I)$ equipped with a **braiding**, which is a natural isomorphism
+$$\gamma_{x,y}: x\otimes y \to y\otimes x $$
+such that the following diagrams commute
+{% tikz braided-mon-cat-def-1 %}
+% https://q.uiver.app/#q=WzAsNixbMCwyLCJ4XFxvdGltZXMgKHlcXG90aW1lcyB6KSJdLFsyLDIsIih5XFxvdGltZXMgeilcXG90aW1lcyB4Il0sWzAsMSwiKHhcXG90aW1lcyB5KVxcb3RpbWVzIHoiXSxbMiwxLCJ5XFxvdGltZXMgKHpcXG90aW1lcyB4KSJdLFswLDAsIih5XFxvdGltZXMgeClcXG90aW1lcyB6Il0sWzIsMCwieVxcb3RpbWVzKHhcXG90aW1lcyB6KSJdLFswLDEsIlxcZ2FtbWFfe3gseVxcb3RpbWVzIHp9IiwyXSxbMiwwLCJcXGFscGhhX3t4LHksen0iLDJdLFszLDEsIlxcYWxwaGFfe3kseCx6fSJdLFsyLDQsIlxcZ2FtbWFfe3gseX1cXG90aW1lczFfeiJdLFs1LDMsIjFfeVxcb3RpbWVzIFxcZ2FtbWFfe3gsen0iXSxbNCw1LCJcXGFscGhhX3t5LHgsen0iXV0=
+	{(y\otimes x)\otimes z} && {y\otimes(x\otimes z)} \\
+	{(x\otimes y)\otimes z} && {y\otimes (z\otimes x)} \\
+	{x\otimes (y\otimes z)} && {(y\otimes z)\otimes x}
+	\arrow["{\alpha_{y,x,z}}", from=1-1, to=1-3]
+	\arrow["{1_y\otimes \gamma_{x,z}}", from=1-3, to=2-3]
+	\arrow["{\gamma_{x,y}\otimes1_z}", from=2-1, to=1-1]
+	\arrow["{\alpha_{x,y,z}}"', from=2-1, to=3-1]
+	\arrow["{\alpha_{y,x,z}}", from=2-3, to=3-3]
+	\arrow["{\gamma_{x,y\otimes z}}"', from=3-1, to=3-3]
+{% endtikz %}
+
+{% tikz braided-mon-cat-def-2 %}
+% https://q.uiver.app/#q=WzAsNixbMCwyLCIoeFxcb3RpbWVzIHkpXFxvdGltZXMgeiJdLFsyLDIsInpcXG90aW1lcyAoeFxcb3RpbWVzIHkpIl0sWzAsMSwieFxcb3RpbWVzICh5XFxvdGltZXMgeikiXSxbMiwxLCIoelxcb3RpbWVzIHgpXFxvdGltZXMgeSJdLFswLDAsInhcXG90aW1lcyAoelxcb3RpbWVzIHkpIl0sWzIsMCwiKHhcXG90aW1lcyB6KVxcb3RpbWVzIHkiXSxbMCwxLCJcXGdhbW1hX3t4LHlcXG90aW1lcyB6fSIsMl0sWzAsMiwiXFxhbHBoYV97eCx5LHp9Il0sWzMsMSwiXFxhbHBoYV97eix4LHl9Il0sWzIsNCwiMV94XFxvdGltZXNcXGdhbW1hX3t5LHp9Il0sWzUsNCwiXFxhbHBoYV97eCx6LHl9IiwyXSxbNSwzLCJcXGdhbW1hX3t4LHp9XFxvdGltZXMgMV95Il1d
+	{x\otimes (z\otimes y)} && {(x\otimes z)\otimes y} \\
+	{x\otimes (y\otimes z)} && {(z\otimes x)\otimes y} \\
+	{(x\otimes y)\otimes z} && {z\otimes (x\otimes y)}
+	\arrow["{\alpha_{x,z,y}}"', from=1-3, to=1-1]
+	\arrow["{\gamma_{x,z}\otimes 1_y}", from=1-3, to=2-3]
+	\arrow["{1_x\otimes\gamma_{y,z}}", from=2-1, to=1-1]
+	\arrow["{\alpha_{z,x,y}}", from=2-3, to=3-3]
+	\arrow["{\alpha_{x,y,z}}", from=3-1, to=2-1]
+	\arrow["{\gamma_{x,y\otimes z}}"', from=3-1, to=3-3]
+{% endtikz %}
+
+If $\gamma$ is such that $\gamma^2 = \textrm{Id}$, then we say that $\gamma$ is a **symmetry** on $\mathcal{C}$ and that $\mathcal{C}$ is a **symmetric monoidal category**.
 
 Since symmetry is a *property* of a braided monoidal category, rather than being an extra structure on it, there are no new classes of functor or natural transformations between symmetric monoidal categories beyond those between braided monoidal categories. In other words, the functors and natural transformations between symmetric monoidal categories are just the functors and natural transformations between their underlying braided monoidal categories.
 
 From now on suppose that $\mathcal{C}$ is a braided lax monoidal category with braiding $\gamma$.
 
-*Definition: Braided lax monoidal functor, Braided colax monoidal functor*\
-Let $\mathcal{C},\mathcal{D}$ be braided monoidal categories. A lax monoidal functor $F: \mathcal{C}\to\mathcal{D}$ is said to be **braided** if the following diagram commutes:
+*Definition: Braided lax monoidal functor, Braided colax monoidal functor*  
+Let $\mathcal{C},\mathcal{D}$ be braided monoidal categories. A lax monoidal functor $(F, \phi, i): \mathcal{C}\to\mathcal{D}$ is said to be to be **braided** if the following diagram commutes:
 TO DO: DIAGRAM
 
-A colax such functor $F$ is said to be braided if the following diagram commutes:
+A colax monoidal functor $(F,\psi, j)$ is said to be braided if the following diagram commutes:
 TO DO: DIAGRAM
 
 The relationship between $x\otimes y$ and $y\otimes x$ in braided monoidal categories allows us to express a compatibility condition between a lax and a colax structure on a functor, giving rise to the notion of a "bilax" monoidal functor. Note that this functor *need not neccesarily be braided lax/braided colax*. If it is both braided lax and braided colax, then it is said to be *braided bilax*. This is an unusual case where extra structure on objects (here categories) can induce classes of morphism between those objects which don't "respect" the object structure in the conventional sense.
 
-*Definition: (Strong, Braided) Bilax monoidal functor*\
+*Definition: (Strong, Braided) Bilax monoidal functor*  
 A bilax monoidal functor is a functor $F$ with both a lax monoidal structure $(\phi,i)$ and a colax monoidal structure $(\psi,j)$ such that the following diagram commutes:\
-DIAGRAM HERE\
+TODO: DIAGRAM HERE\
 We say a functor is strong bilax if the lax and colax structures are both strong. Note that in this case we actually have $\phi = \psi^{-1}$ and $i=j^{-1}$.\
 We say a functor is braided bilax if the lax and colax structures are both braided.
 
@@ -78,7 +247,8 @@ When $F,G$ are colax monoidal, a colax monoidal natural transformation $\alpha: 
 
 When $F,G$ are bilax, a natural transformation $F\ Rightarrow G$ is said to be bilax monoidal if it is both lax monoidal and colax monoidal.
 
-*Definition: Bilax monoidal natural transformation*\
+*Definition: Bilax monoidal natural transformation*  
+TODO: DEFINITION
 
 
 # Monoidal categories and adjunctions
@@ -95,3 +265,5 @@ When $F,G$ are bilax, a natural transformation $F\ Rightarrow G$ is said to be b
 [^morphisms]: As such, the coherence theorems we will present here only concerns commuting diagrams whose arrows are composed of the structural morphisms of the monoidal category (e.g. unitor, associator, braiding). In order to obtain a simi;ar description of commuting diagrams with non-structural morphisms, one would have to give a description of the free (braided/symmetric) monoidal category on a *categoy*. In full generality this is surely a hopeless task. Perhaps it would be more tractable if we were given some presentation of the category (over the category of graphs, say) by generators and relations, but even this sounds difficult.
 
 [^alternative]: In fact, there are several traditional ways to formulate coherence theorems, one of which is a description of a class of diagrams which commute in any monoidal category. This can be obtained from our theorem by using a suitable universal property of free monoidal categories. It would be nice to examine the relationship between different statements of coherence theorems more closely in a future post, when I understand them better.
+
+[^opposite]: Where $\mathcal{C}^{op}$ has the obvious monoidal structure inherited from $\mathcal{C}$

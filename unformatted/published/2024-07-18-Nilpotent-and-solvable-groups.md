@@ -2,7 +2,7 @@
 layout: post
 title:  "Nilpotent and solvable groups"
 date:   2024-08-20 00:00:00 +0100
-categories: 
+tags: maths group-theory
 ---
 
 Nilpotent and solvable groups are very important concepts but for some reason the basic definitions and results always give me a little more trouble than they should[^lie]. Here I record the fundamentals.

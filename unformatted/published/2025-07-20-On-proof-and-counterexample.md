@@ -2,7 +2,7 @@
 layout: post
 title:  "On proof and counterexample"
 date:   2025-07-20 00:00:00 +0100
-categories: 
+tags: maths 
 ---
 
 A phrase which never fails to frighten me is 
