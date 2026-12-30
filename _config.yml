@@ -48,7 +48,6 @@ exclude:
  - package-lock.json
 plugins:
   - jekyll-feed
-  - jekyll-mathjax-csp
 minima:
   skin: auto
 

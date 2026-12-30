@@ -89,8 +89,6 @@ module Jekyll
       def run_mathjaxify(config, input)
         mathified = ""
         exit_status = 0
-        Jekyll.logger.info "Gem.bin_path", Gem.bin_path("jekyll-mathjafx-csp", "mathjaxify")
-        #command = "node #{Gem.bin_path("jekyll-mathjafx-csp", "mathjaxify")}"
         command = "node bin/mathjaxify.js"
 
         FIELDS.each do |name, flag|
@@ -112,22 +110,15 @@ module Jekyll
 
       # Render math in batch for all documents
       def mathify(docs, config)
-        Jekyll.logger.info "mathify"
-        docs.each do |d| 
-          Jekyll.logger.info d.relative_path
-        end
         docs = docs.select { |d| Jekyll::Mathifier.mathable?(d) } # can be mathified?
-                   .select { |d| d.relative_path.match("^_posts")}
-                   #.select { |d| MATH_TAG_REGEX.match?(d.output) } # needs mathifying?
+                    .select { |d| d.relative_path.match("^_posts")}
                    .reduce({}) { |h, d| h.merge!(d.path => d) } # use #path to identify a doc
-        Jekyll.logger.info "docs to mathify length #{docs.length}"
         return if docs.empty?
 
         Jekyll.logger.info "mathjax_csp:", "Found #{docs.length} documents."
 
         docs.each do |path, doc|
           Jekyll.logger.info "Checking math:", path
-          #Jekyll.logger.info "Document", doc
           parsed_doc = Nokogiri::HTML::Document.parse(doc.output)
           # Ensure that all styles we pick up weren't present before MathJax ran
           unless parsed_doc.css("svg[style],mjx-container[style]").empty?
@@ -137,11 +128,8 @@ module Jekyll
           end
         end
 
-        
-        
         mathjaxify_input = docs.reduce({}) { |h, (path, doc)| h.merge!(path => doc.output) }
                                .to_json
-        #Jekyll.logger.info "Output", run_mathjaxify(config, mathjaxify_input)
         mathified_docs = JSON.parse(run_mathjaxify(config, mathjaxify_input))
 
         mathified_docs.each do |path, mathified_html|
