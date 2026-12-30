@@ -6,3 +6,4 @@ _site
 .github
 vendor
 Gemfile.lock
+_tikz_tmp

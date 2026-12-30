@@ -2,7 +2,7 @@
 layout: post
 title:  "Categorical aspects of group actions"
 date:   2024-08-14 00:00:00 +0100
-categories: 
+tags: maths group-theory category-theory 
 ---
 
 I recently some minor confusion in a conversation with a friend over the words "free group action" and it made me realise a couple of nice things about the category theory of group actions.

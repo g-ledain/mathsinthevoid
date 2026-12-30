@@ -2,7 +2,7 @@
 layout: post
 title:  "Sylow's theorems"
 date:   2024-08-04 00:00:00 +0100
-categories: 
+tags: maths group-theory
 ---
 
 I never remembered, let alone understood, the proofs of Sylow's theorems (even consistently stating the third one correctly gave me trouble). On the one hand, looking up several different proofs has let me pick and choose which ones I like the best. On the other hand, finding their commonalities has helped me identify the crucial parts of the arguments.

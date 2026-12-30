@@ -26,6 +26,14 @@ layout: base
       {%- endif -%}</p>
   </header>
 
+  
+    {% for tag in page.tags %}
+        <a href="{{site.baseurl}}/browse.html#{{tag | slugize}}">
+            #{{ tag }}
+        </a>
+    {% endfor %}
+ 
+
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>

@@ -2,7 +2,7 @@
 layout: post
 title:  "Applications of the orbit-stabiliser theorem"
 date:   2024-07-17 00:00:00 +0100
-categories: 
+tags: maths group-theory
 ---
 
 The orbit-stabiliser theorem is a theorem about group actions on sets but it really shines when applied to a group acting on itself.

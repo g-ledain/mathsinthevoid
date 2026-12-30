@@ -2,7 +2,7 @@
 layout: post
 title:  "Maschke's theorem at increasing levels of abstraction"
 date:   2024-12-04 00:00:00 +0000
-categories: 
+tags: maths representation-theory group-theory
 ---
 
 I've recently been ruminating on Maschke's theorem, and have been pleasantly surprised by how much of the proof comes down to a few simple ideas, namely using a natural projection onto invariant subspaces and the monoidal closed structure of the category of representations.
@@ -32,7 +32,7 @@ This is a nice proof, and has the virtue of being very hands-on. It is even more
 As nice as it is, our proof doesn't feel especially revealing. In particular, the map $r'$ is key to the whole thing but is rather pulled out of a hat. 
 
 The proof ultimately rests on three key facts:
- - If $V$ and $W$ are $G$-representations, then so is[^ambient] $\textrm{Hom}_(V,W)$, where $G$ acts by 
+ - If $V$ and $W$ are $G$-representations, then so is[^ambient] $\textrm{Hom}(V,W)$, where $G$ acts by 
 $$(g.f)(v) = g.f(g^{-1}v) $$
  - For any $G$-representation $V$, we have a projection $\pi^V: V \to V^G$ onto the $G$-invariants given by 
  $$\pi^V(v) = \frac{1}{|G|}\sum_{g\in G} g.v$$
