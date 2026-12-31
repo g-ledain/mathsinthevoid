@@ -44,7 +44,7 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
       - name: Install dependencies
-        run: bundle install
+        run: gem install html-pipeline; bundle install
         env:
           JEKYLL_ENV: production
       - name: Build with Jekyll
